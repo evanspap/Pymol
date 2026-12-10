@@ -98,12 +98,17 @@ def _open_selection_dialog(selection_names, directory=""):
 
     list_buttons = QtWidgets.QHBoxLayout()
     select_all_button = QtWidgets.QPushButton("Select All", dialog)
+    select_enabled_button = QtWidgets.QPushButton("Select Enabled", dialog)
     select_none_button = QtWidgets.QPushButton("Select None", dialog)
     list_buttons.addWidget(select_all_button)
+    list_buttons.addWidget(select_enabled_button)
     list_buttons.addWidget(select_none_button)
     layout.addLayout(list_buttons)
     select_all_button.clicked.connect(
         lambda: [list_widget.item(i).setCheckState(QtCore.Qt.Checked) for i in range(list_widget.count())]
+    )
+    select_enabled_button.clicked.connect(
+        lambda: _select_enabled_selections(list_widget, QtCore)
     )
     select_none_button.clicked.connect(
         lambda: [list_widget.item(i).setCheckState(QtCore.Qt.Unchecked) for i in range(list_widget.count())]
@@ -152,6 +157,14 @@ def _open_selection_dialog(selection_names, directory=""):
     save_button.clicked.connect(save_checked)
     execute = getattr(dialog, "exec", None) or dialog.exec_
     execute()
+
+
+def _select_enabled_selections(list_widget, qtcore):
+    enabled_names = set(cmd.get_names("selections", enabled_only=1) or [])
+    for index in range(list_widget.count()):
+        item = list_widget.item(index)
+        state = qtcore.Qt.Checked if item.text() in enabled_names else qtcore.Qt.Unchecked
+        item.setCheckState(state)
 
 
 def save_selections(directory=""):

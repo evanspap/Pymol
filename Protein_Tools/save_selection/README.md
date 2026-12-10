@@ -5,8 +5,9 @@ once through PyMOL's Plugin Manager; do not install this subfolder separately.
 
 Run `save_selections` to open a checklist of all named selections. The list is
 independent of enabled state and of row highlights in PyMOL's object panel.
-Check one or more names, optionally use **Select All** or **Select None**, choose
-an output folder, and click **Save CSVs**. From the command line:
+Check one or more names, optionally use **Select All**, **Select Enabled**, or
+**Select None**, choose an output folder, and click **Save CSVs**. **Select
+Enabled** checks only selections currently enabled in PyMOL. From the command line:
 
 ```pymol
 save_selections /path/to/output
